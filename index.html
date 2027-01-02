@@ -62,7 +62,7 @@ svg.i, .fx-b svg, .fxv svg { width: 1.2em; height: 1.2em; fill: none; stroke: cu
 .hb.menu, .hb.sync-m { display: none; }
 .nav { position: sticky; top: 0; z-index: 30; background: var(--nav); }
 .nav .wrap { display: flex; justify-content: space-between; gap: 2px; padding: 7px 20px; overflow-x: auto; scrollbar-width: none; } .nav .wrap::-webkit-scrollbar { display: none; }
-.nav a { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 9px; color: #e6edf5; font-size: .9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.nav a { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 8px; border-radius: 9px; color: #e6edf5; font-size: .9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .nav a:hover { background: rgba(255,255,255,.08); } .nav a[aria-current] { background: var(--nav-on); color: #fff; font-weight: 650; } .nav a[aria-current]::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px; background: var(--accent); }
 .tabbar, .drawer { display: none; }
 
@@ -130,6 +130,16 @@ select.fld { appearance: none; padding-right: 38px; background-image: linear-gra
 .tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 22px; } .tools .srch { flex: 1 1 260px; max-width: 340px; margin-left: auto; } .tools h2 { font-size: 1.3125rem; font-weight: 680; letter-spacing: -.014em; } .tools .ti { margin-right: auto; } .tools .ti + .srch { margin-left: 0; } .tools .ti p { color: var(--muted); font-size: .9375rem; }
 .con .nm { min-width: 230px; } .con td.bc { width: 122px; } .con td.bc .bar { width: 104px; } .exp { background: none; border: 0; width: 40px; height: 40px; border-radius: 8px; color: var(--link); display: grid; place-items: center; margin-left: auto; } .exp svg { transition: transform .15s; } .exp[aria-expanded="true"] svg { transform: rotate(90deg); } .tb tr.det td { background: var(--soft); border-top: 0; padding: 4px 22px 18px; } .det dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 26px; } .det dt { font-size: .8438rem; color: var(--muted); } .det dd { font-weight: 600; overflow-wrap: anywhere; } .det .f { grid-column: 1 / -1; }
 
+/* ---------- crew schedule + daily tasks ---------- */
+.crw { position: relative; overflow-x: auto; border-radius: 13px 13px 0 0; } .crw .tb { min-width: 1120px; table-layout: fixed; } .crw th, .crw td { padding: 9px 4px; text-align: center; } .crw .tb th:first-child, .crw .tb td:first-child { width: 190px; text-align: left; padding-left: 20px; position: sticky; left: 0; z-index: 2; background: var(--card); } .crw .tb thead th:first-child { background: var(--thead); z-index: 3; }
+.crw th small { display: block; font-size: .8125rem; font-weight: 500; color: var(--muted); } .crw .tb th:last-child, .crw .tb td:last-child { padding-right: 12px; } .crw :is(th, td).td { background: var(--sel); } .crw th.td small { color: var(--link); font-weight: 650; } .crw tr.sp td { border-top: 2px solid var(--line2); }
+.cv { display: block; border-radius: 7px; padding: 6px 3px; font-size: .8125rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; } .cv.job { background: var(--up-bg); color: var(--up); } .cv.shop { background: var(--badge); color: var(--link); } .cv.oc { background: var(--warn-bg); color: var(--warn); } .cv.off { background: var(--soft); color: var(--muted); font-weight: 500; } .cv.need { background: var(--dn-bg); color: var(--dn); } .cv.none { color: var(--muted); font-weight: 400; } .cv.mb { box-shadow: inset 0 0 0 1.5px currentColor; } .cv em { display: block; font-style: normal; font-size: .75rem; font-weight: 500; }
+.cleg { display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 14px 20px 16px; border-top: 1px solid var(--line); } .cleg .cv { padding: 4px 11px; }
+.cday { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px; } .cday button { flex: none; min-width: 58px; min-height: 58px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); font-size: .8125rem; color: var(--muted); } .cday button b { display: block; font-size: 1.125rem; color: var(--text); } .cday button[aria-pressed="true"] { border-color: var(--link); background: var(--sel); }
+.clist { padding: 4px 16px 10px; } .clist li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); } .clist li:first-child { border-top: 0; } .clist li > div { margin-right: auto; min-width: 0; } .clist b { display: block; font-weight: 650; } .clist li span { font-size: .875rem; color: var(--muted); } .clist .cv { min-width: 104px; text-align: center; padding: 7px 10px; } .clist .cv.job { color: var(--up); } .clist .cv.shop { color: var(--link); } .clist .cv.oc { color: var(--warn); } .clist .cv.need { color: var(--dn); }
+.tday { margin-bottom: 18px; } .tday .ch { padding-bottom: 12px; } .tday .ch p { margin-right: 0; } .tday.late .ch h2 { color: var(--dn); } .tsk { table-layout: fixed; } .tsk th:nth-child(1), .tsk td:nth-child(1) { width: 46%; } .tsk th:nth-child(3) { width: 130px; } .tsk th:nth-child(4) { width: 172px; } .tsk .chip { white-space: nowrap; } .tsk td { vertical-align: top; } .tsk .jb { display: flex; gap: 13px; } .tsk .jb .bdg { width: 36px; height: 36px; font-size: 1rem; border-radius: 9px; text-decoration: none; } .tsk tr.done td > :is(b, div) { opacity: .62; } .tsk .ned { color: var(--dn); font-weight: 650; } .crwm { display: none; }
+@media (max-width: 760px) { .crwm { display: block; } .tsk td:nth-child(1) { width: auto; } .tday { background: none; border: 0; box-shadow: none; margin-bottom: 8px; } .tday .ch { padding: 8px 2px 10px; } .tday .tb.cards tr { margin: 0 0 12px; } }
+
 /* ---------- iron ---------- */
 .itabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; } .itabs button { position: relative; text-align: left; padding: 13px 18px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; } .itabs button:hover { border-color: var(--link); } .itabs h2 { font-size: .9375rem; font-weight: 600; color: var(--muted); } .itabs div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .itabs b { font-size: 1.75rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; font-variant-numeric: tabular-nums; } .itabs span { font-size: .875rem; color: var(--muted); }
 .itabs button[aria-pressed="true"] { background: #192d47; border-color: #192d47; } [data-theme="dark"] .itabs button[aria-pressed="true"] { background: #2b4a70; border-color: #7fb2ea; } .itabs button[aria-pressed="true"] :is(h2, b, span) { color: #fff; } .itabs button[aria-pressed="true"]::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 4px; height: 4px; border-radius: 3px; background: var(--accent); }
@@ -180,6 +190,7 @@ body.fxv-on, body.lock { overflow: hidden; }
 .printhead, .only-m, .ln-m { display: none; }
 
 /* ---------- laptop / tablet ---------- */
+@media (min-width: 761px) and (max-width: 1400px) { .nav a svg { display: none; } }
 @media (max-width: 1240px) { .nav .wrap { justify-content: flex-start; } .dc { grid-template-columns: 1fr; } .two, .cal2, .two.inv { grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); } .sched .row { grid-template-columns: minmax(170px, 1.3fr) minmax(150px, 1fr) minmax(110px, 1fr) minmax(105px, .9fr) 18px; gap: 10px; } .con td.bc, .con th.bc { display: none; } .phs > header em { font-size: .875rem; } }
 @media (max-width: 1080px) { .two, .cal2, .two.inv, .two.ov, .two.av { grid-template-columns: minmax(0, 1fr); } .donut { display: grid; grid-template-columns: 220px 1fr; gap: 0 30px; align-items: center; } .donut > div:first-child, .donut .btn { grid-column: 1 / -1; } .cats .l { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 10px; } .rows > div { grid-template-columns: 92px 1fr; } .dn0 { grid-template-columns: 1fr; } .ovb { width: 26%; } .day { min-height: 98px; } }
 /* ---------- reserved iron ---------- */
@@ -254,6 +265,7 @@ body.fxv-on, body.lock { overflow: hidden; }
 /* ---------- print: current tab only, always light ---------- */
 @page { margin: 16mm 11mm 14mm; }
 @media print {
+  .crw { overflow: visible; } .crw .tb { min-width: 0; } .crw .tb th:first-child, .crw .tb td:first-child { position: static; width: 120px; } .cday, .clist { display: none !important; } .hide-m.crwc { display: block !important; } .tsk.cards { display: table; }
   :root, [data-theme="dark"] { color-scheme: light; --page: #fff; --card: #fff; --soft: #f5f8fb; --thead: #eaf0f7; --badge: #e7eff8; --seg: #fff; --sel: #eef5fd; --line: #c9d4e1; --line2: #aebccd; --track: #e9eff5; --text: #14253a; --muted: #44576d; --link: #1d466f; --blue: #245486; --up: #13664d; --up-bg: #e3f4ec; --dn: #a22f43; --dn-bg: #fcebee; --warn: #7a4600; --warn-bg: #fff0d5; --teal: #0b6f69; --c-dep: #2c5988; --c-proc: #d8912f; --c-av: #17847a; --c-reb: #7a5ba8; --c-paint: #5a6b80; --c-res: #8a4f9e; --h0: #f5f8fb; --h1: #e9f1fa; --h2: #cddef1; --h3: #a3c4e5; --h4: #749ec9; --h4t: #10233a; --shadow: none; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } html { font-size: 11.5px; } body { padding: 0; background: #fff; }
   #sandboxRibbon, .header, .nav, .tabbar, .drawer, .dlg, .fxv, .toast, .btn, .segc, .fld, .srch, .exp, .skip, .fsw, .msw, .leg, .go { display: none !important; } .main { max-width: none; padding: 0; } .printhead { display: block; border-bottom: 2px solid #192d47; padding-bottom: 7px; margin-bottom: 14px; } .printhead b { font-size: 1.25rem; } .printhead p { color: #44576d; }
@@ -277,6 +289,7 @@ body.fxv-on, body.lock { overflow: hidden; }
 </div></header>
 <nav class="nav" aria-label="Main"><div class="wrap">
   <a href="#summary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Weekly Summary</a><a href="#calendar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16V20H4zM4 10h16M8.500 3v4M15.500 3v4"/></svg>Calendar</a>
+  <a href="#crew"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.300"/><path d="M2.500 20c0-3.700 2.900-6 6.500-6s6.500 2.300 6.500 6M16 5.200a3.300 3.300 0 0 1 0 5.800M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>Crew Schedule</a><a href="#tasks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500l1.800 1.800L8.500 5M3.500 13l1.800 1.800 3.200-3.300M3.500 19.500l1.800 1.800 3.200-3.300M12 7h9M12 13.500h9M12 20h9"/></svg>Daily Tasks</a>
   <a href="#fleet-1">Fleet #1</a><a href="#fleet-6">Fleet #6</a><a href="#fleet-9">Fleet #9</a><a href="#fleet-13">Fleet #13</a><a href="#fleet-15">Fleet #15</a>
   <a href="#pending"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.500h8.500L19 7v14.500H6zM14 2.500V7.500h5M9 12.500h7M9 16.500h7"/></svg>Pending Invoices</a><a href="#consumables"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.500v9L12 21l-8.5-4.500zM3.5 7.500L12 12l8.5-4.500M12 12v9"/></svg>Consumables</a><a href="#iron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.700 6.300a4.500 4.500 0 0 0-5.900 5.900L3.500 17.500l3 3 5.300-5.300a4.500 4.500 0 0 0 5.900-5.900l-2.700 2.700-2.700-.3-.3-2.700z"/></svg>Iron Inventory</a>
 </div></nav>
@@ -284,6 +297,8 @@ body.fxv-on, body.lock { overflow: hidden; }
   <div class="printhead" id="printHead"></div>
   <div class="panel" id="panel-summary"></div>
   <div class="panel" id="panel-calendar"></div>
+  <div class="panel" id="panel-crew"></div>
+  <div class="panel" id="panel-tasks"></div>
   <div class="panel" id="panel-fleet-1"></div>
   <div class="panel" id="panel-fleet-6"></div>
   <div class="panel" id="panel-fleet-9"></div>
@@ -294,7 +309,7 @@ body.fxv-on, body.lock { overflow: hidden; }
   <div class="panel" id="panel-iron"></div>
 </main>
 <nav class="tabbar" aria-label="Main, phone"><a href="#summary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Summary</a><a href="#calendar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16V20H4zM4 10h16M8.500 3v4M15.500 3v4"/></svg>Calendar</a><a href="#fleet-6"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4.5L22 13.500V17h-8z"/><circle cx="6.5" cy="18" r="1.9"/><circle cx="17.5" cy="18" r="1.9"/></svg>Fleets</a><a href="#consumables"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.500v9L12 21l-8.5-4.500zM3.5 7.500L12 12l8.5-4.500M12 12v9"/></svg>Inventory</a></nav>
-<div class="drawer" id="drawer" onclick="if(event.target===this)menu_(false)"><nav aria-label="Menu"><h2>Menu<button type="button" class="btn sq" data-act="menu" data-v="0" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></h2><a href="#pending"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.500h8.500L19 7v14.500H6zM14 2.500V7.500h5M9 12.500h7M9 16.500h7"/></svg>Pending invoices</a><button type="button" class="mi" data-act="print"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.500h10V9M7 17.500H4V9h16v8.500h-3M7 14h10v6.500H7z"/></svg>Print this tab</button><button type="button" class="mi" data-act="theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>Dark</button><button type="button" class="mi" data-act="refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.400-5.700M20 3.500V8h-4.500"/></svg>Refresh now</button><dl id="srcList"></dl></nav></div>
+<div class="drawer" id="drawer" onclick="if(event.target===this)menu_(false)"><nav aria-label="Menu"><h2>Menu<button type="button" class="btn sq" data-act="menu" data-v="0" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></h2><a href="#crew"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.300"/><path d="M2.500 20c0-3.700 2.900-6 6.500-6s6.500 2.300 6.500 6M16 5.200a3.300 3.300 0 0 1 0 5.800M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg>Crew schedule</a><a href="#tasks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500l1.800 1.800L8.500 5M3.500 13l1.800 1.800 3.200-3.300M3.500 19.500l1.800 1.800 3.200-3.300M12 7h9M12 13.500h9M12 20h9"/></svg>Daily task assignments</a><a href="#pending"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.500h8.500L19 7v14.500H6zM14 2.500V7.500h5M9 12.500h7M9 16.500h7"/></svg>Pending invoices</a><button type="button" class="mi" data-act="print"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.500h10V9M7 17.500H4V9h16v8.500h-3M7 14h10v6.500H7z"/></svg>Print this tab</button><button type="button" class="mi" data-act="theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>Dark</button><button type="button" class="mi" data-act="refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.400-5.700M20 3.500V8h-4.500"/></svg>Refresh now</button><dl id="srcList"></dl></nav></div>
 <div class="dlg" id="dlg" onclick="if(event.target===this)closeDlg_()"><div class="bx" role="dialog" aria-modal="true" aria-labelledby="dlgT"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -312,7 +327,7 @@ const CONFIG = {
   hiddenFleets: ['10'],
   // Sandbox only: edits run every step except the write, and storage keys stay apart from the live site's.
   practiceSaves: true, storeTag: '-sandbox', titleTag: '[SANDBOX] ',
-  reservedGid: '760113001'
+  reservedGid: '760113001', crewGid: '820270101', tasksGid: '820270102'
 };
 function isFleetHidden_(n){ return (CONFIG.hiddenFleets || []).indexOf(String(n)) !== -1; }
 function sheetCsv(id, gid){ return 'https://docs.google.com/spreadsheets/d/' + id + '/export?format=csv&gid=' + gid; }
@@ -632,7 +647,7 @@ var FX_I = {
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>', moon:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>',
   warn:'<circle cx="12" cy="12" r="9.200"/><path d="M12 7v6M12 16.600v.100"/>', cal:'<path d="M4 5.500h16V20H4zM4 10h16M8.500 3v4M15.500 3v4"/>', grid:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', next:'<path d="M9 5l7 7-7 7"/>', prev:'<path d="M15 5l-7 7 7 7"/>',
   find:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>', menu:'<path d="M3 6h18M3 12h18M3 18h18"/>', sync:'<path d="M20 12a8 8 0 1 1-2.400-5.700M20 3.500V8h-4.500"/>', print:'<path d="M7 9V3.500h10V9M7 17.500H4V9h16v8.500h-3M7 14h10v6.500H7z"/>',
-  crew:'<circle cx="9" cy="8" r="3.300"/><path d="M2.500 20c0-3.700 2.900-6 6.500-6s6.500 2.300 6.500 6M16 5.200a3.300 3.300 0 0 1 0 5.800M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/>', misc:'<path d="M5 5h14v14H5zM12 9v6M9 12h6"/>', tool:'<path d="M14.700 6.300a4.500 4.500 0 0 0-5.900 5.900L3.500 17.500l3 3 5.300-5.300a4.500 4.500 0 0 0 5.900-5.900l-2.700 2.700-2.700-.3-.3-2.700z"/>'
+  crew:'<circle cx="9" cy="8" r="3.300"/><path d="M2.500 20c0-3.700 2.900-6 6.500-6s6.500 2.300 6.500 6M16 5.200a3.300 3.300 0 0 1 0 5.800M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/>', list:'<path d="M3.500 6.500l1.800 1.800L8.500 5M3.500 13l1.800 1.800 3.200-3.300M3.500 19.500l1.800 1.800 3.200-3.300M12 7h9M12 13.500h9M12 20h9"/>', misc:'<path d="M5 5h14v14H5zM12 9v6M9 12h6"/>', tool:'<path d="M14.700 6.300a4.500 4.500 0 0 0-5.900 5.900L3.500 17.500l3 3 5.300-5.300a4.500 4.500 0 0 0 5.900-5.900l-2.700 2.700-2.700-.3-.3-2.700z"/>'
 };
 function fxI(n){ return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + FX_I[n] + '</svg>'; }
 var MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -650,6 +665,7 @@ var S = {
   inv: { q: '', sort: 'old', sel: '', year: '' },
   con: { seg: 'reorder', q: '', sort: 'gap', open: {} },
   iron: { sub: get_('iron-sub', 'deployed'), q: '', cat: '', use: true, pod: false, stage: '', fam: '', avq: '', avcat: '', stock: true, rv: get_('iron-rv', 'pads'), rq: 'req' },
+  crew: { day: '' }, task: { who: '', view: 'next' },
   fleet: get_('fleet', ''), store: get_('store', 'consumables'), panel: ''
 };
 
@@ -726,7 +742,7 @@ function hit_(hay, q){ q = units_(q, true); if (!q) return true; var h = ' ' + u
 // ============================================================
 //  DATA: four sources, each with its own time, last good copy and warning
 // ============================================================
-var SRC = { fleet: { name: 'schedule' }, billing: { name: 'invoices' }, consumables: { name: 'consumables' }, iron: { name: 'iron inventory' }, reserve: { name: 'reserved iron' } };
+var SRC = { fleet: { name: 'schedule' }, billing: { name: 'invoices' }, consumables: { name: 'consumables' }, iron: { name: 'iron inventory' }, reserve: { name: 'reserved iron' }, crew: { name: 'crew schedule' }, tasks: { name: 'daily tasks' } };
 Object.keys(SRC).forEach(function(k){ var l = getJ_('last-' + k); if (l && l.at && l.data) { SRC[k].data = l.data; SRC[k].at = l.at; SRC[k].saved = true; } });
 
 function why_(e){ var m = String((e && e.message) || e || ''); return /timed out/i.test(m) ? 'the source took too long to answer' : /failed to fetch|network|load failed/i.test(m) ? 'no connection' : /^HTTP/.test(m) ? 'the source answered with ' + m : m; }
@@ -756,6 +772,8 @@ function fleetFetch_(fresh){
 }
 var LOAD = {
   reserve: function(){ return load_('reserve', function(){ return csvSrc_(CONFIG.fleetSheetUrl.split('/d/')[1].split('/')[0], CONFIG.reservedGid, CONFIG.timeouts.iron).then(function(rows){ return { data: parseReserved_(rows) }; }); }); },
+  crew: function(){ return load_('crew', function(){ return csvSrc_(CONFIG.fleetSheetUrl.split('/d/')[1].split('/')[0], CONFIG.crewGid, CONFIG.timeouts.iron).then(function(rows){ return { data: parseCrew_(rows) }; }); }); },
+  tasks: function(){ return load_('tasks', function(){ return csvSrc_(CONFIG.fleetSheetUrl.split('/d/')[1].split('/')[0], CONFIG.tasksGid, CONFIG.timeouts.iron).then(function(rows){ return { data: parseTasks_(rows) }; }); }); },
   fleet: function(){
     return load_('fleet', fleetFetch_).then(function(ok){
       if (ok) { LOAD.n = 0; edSync_(); }
@@ -1443,10 +1461,79 @@ ACT['ed-save'] = function(v){
 };
 
 // ============================================================
+//  CREW SCHEDULE: one row per person, one column per day, two weeks from today
+// ============================================================
+function shDate_(v){ var m = /(\d{1,2})\/(\d{1,2})\/(\d{2,4})\s*$/.exec(String(v || '').trim()); if (!m) return ''; var d = (m[3].length === 2 ? '20' + m[3] : m[3]) + '-' + pad2(m[1]) + '-' + pad2(m[2]); return iso_(d) ? d : ''; }
+function txt_(v){ return String(v === undefined || v === null ? '' : v).trim(); }
+function shUpd_(rows){ var u = rows.filter(function(r){ return /^updated/i.test(txt_(r[0])); })[0]; return u ? txt_(u[1]) : ''; }
+function parseCrew_(rows){
+  var h = -1; rows.forEach(function(r, i){ if (h < 0 && /^name$/i.test(txt_(r[0])) && /^role/i.test(txt_(r[1]))) h = i; });
+  if (h < 0) throw new Error('the Crew Schedule tab is missing its heading row');
+  var days = rows[h].map(function(c, j){ return j < 2 ? '' : shDate_(c); }); if (!days.some(Boolean)) throw new Error('the Crew Schedule tab has no dates across the top');
+  return { upd: shUpd_(rows), days: days.filter(Boolean), people: rows.slice(h + 1).filter(function(r){ return txt_(r[0]); }).map(function(r){ var d = {}; days.forEach(function(x, j){ var v = txt_(r[j]); if (x && v) d[x] = v; }); return { name: txt_(r[0]), role: txt_(r[1]), open: /^open/i.test(txt_(r[1])), d: d }; }) };
+}
+function crewCell_(p, d){
+  var v = p.d[d] || '', mb = /\?\s*$/.test(v); v = v.replace(/\s*\?\s*$/, '');
+  return { v: v, mb: mb, k: !v ? 'none' : p.open ? 'need' : /^off\b/i.test(v) ? 'off' : /^on[\s-]*call/i.test(v) ? 'oc' : /^shop\b/i.test(v) ? 'shop' : 'job' };
+}
+function crewTag_(c){ return c.k === 'none' ? '<span class="cv none"><span aria-hidden="true">–</span><span class="sr">Not assigned</span></span>' : '<span class="cv ' + c.k + (c.mb ? ' mb' : '') + '">' + esc(c.v) + (c.mb ? '<em>Not confirmed</em>' : '') + '</span>'; }
+function tabLink_(gid){ return CONFIG.fleetSheetUrl + '?gid=' + gid + '#gid=' + gid; }
+function crewHead_(d0, n){ return '<div><h1>Crew schedule</h1><p>' + (n ? 'Two weeks from ' + fxDay_(d0) + '<span class="sep">/</span>' + plural_(n, 'person', 'people') : 'Two weeks at a time') + '</p></div><a class="btn" href="#tasks">' + fxI('list') + 'Daily tasks</a><a class="btn hide-m" target="_blank" rel="noopener" href="' + esc(tabLink_(CONFIG.crewGid)) + '">' + fxI('sheet') + 'Edit in the sheet</a>'; }
+var CREW_SK = '<div class="ph" data-b="head"></div><div data-b="note"></div><div class="kpis" data-b="kpi"></div><section class="card hide-m crwc" data-b="grid"></section><div class="crwm" data-b="days"></div><section class="card crwm" data-b="list"></section>';
+function renderCrew(){
+  var s = SRC.crew, t = todayISO(); if (!s.data) return blocks_('panel-crew', '<div class="ph" data-b="head"></div><div data-b="note"></div>', { head: crewHead_(t, 0), note: srcEmpty_('crew') });
+  var days = [], i; for (i = 0; i < 14; i++) days.push(addDays_(t, i));
+  var ppl = s.data.people.filter(function(p){ return !p.open; }), open = s.data.people.filter(function(p){ return p.open && days.some(function(d){ return p.d[d]; }); }), C = S.crew; if (days.indexOf(C.day) < 0) C.day = t;
+  function on(d, ks){ return ppl.filter(function(p){ return ks.indexOf(crewCell_(p, d).k) >= 0; }); }
+  function first(l){ return l.length ? l.map(function(p){ return esc(p.name.split(' ')[0]); }).join(', ') : ''; }
+  var wk = on(t, ['shop', 'job']), oc = on(t, ['oc']), tm = days[1], na = on(tm, ['none']), spots = 0; open.forEach(function(p){ days.forEach(function(d){ if (p.d[d]) spots++; }); });
+  var kpis = kpi_('Working today', wk.length, first(wk) || 'Nobody scheduled', wk.length ? 't-up' : '') + kpi_('On call today', oc.length, first(oc) || 'Nobody on call', oc.length ? '' : 't-warn') + kpi_('Not assigned tomorrow', na.length, first(na) || 'Everyone is set', na.length ? 't-warn' : '') + kpi_('Open spots', spots, 'Next two weeks', spots ? 't-dn' : '');
+  function th(d){ var x = parseDate(d); return '<th scope="col"' + (d === t ? ' class="td"' : '') + '>' + DOW[x.getDay()] + '<small>' + (d === t ? 'Today' : day_(d)) + '</small></th>'; }
+  function row(p, a){ return '<tr' + (p.open && a === 0 ? ' class="sp"' : '') + '><td><b>' + esc(p.name) + '</b><small' + (p.open ? ' class="t-dn"' : '') + '>' + esc(p.role) + '</small></td>' + days.map(function(d){ return '<td' + (d === t ? ' class="td"' : '') + '>' + crewTag_(crewCell_(p, d)) + '</td>'; }).join('') + '</tr>'; }
+  var grid = '<div class="crw" tabindex="0" role="region" aria-label="Two-week crew schedule"><table class="tb"><thead><tr><th scope="col">Name</th>' + days.map(th).join('') + '</tr></thead><tbody>' + ppl.map(row).join('') + open.map(row).join('') + '</tbody></table></div><div class="cleg"><span class="cv job">On a pad</span><span class="cv shop">Shop</span><span class="cv oc">On call</span><span class="cv off">Off</span><span class="cv need">Needs a name</span><span class="cv none">– Not assigned yet</span></div>' + (s.data.upd ? '<p class="foot" style="padding-top:0">Sheet updated ' + esc(s.data.upd) + '</p>' : '');
+  var strip = '<div class="cday" role="group" aria-label="Day">' + days.map(function(d){ var x = parseDate(d); return '<button type="button" data-act="crew-day" data-v="' + d + '" aria-pressed="' + (d === C.day) + '">' + (d === t ? 'Today' : DOW[x.getDay()]) + '<b>' + x.getDate() + '</b></button>'; }).join('') + '</div>';
+  var ord = { need: 0, job: 1, shop: 2, oc: 3, none: 4, off: 5 }, list = '<ul class="clist">' + ppl.concat(open.filter(function(p){ return p.d[C.day]; })).map(function(p){ return { p: p, c: crewCell_(p, C.day) }; }).sort(function(a, b){ return ord[a.c.k] - ord[b.c.k]; }).map(function(x){ return '<li><div><b>' + esc(x.p.name) + '</b><span>' + esc(x.p.role) + '</span></div>' + (x.c.k === 'none' ? '<span class="cv none">Not assigned</span>' : crewTag_(x.c)) + '</li>'; }).join('') + '</ul>';
+  blocks_('panel-crew', CREW_SK, { head: crewHead_(t, ppl.length), note: srcNote_('crew'), kpi: kpis, grid: grid, days: strip, list: list });
+}
+ACT['crew-day'] = function(v){ S.crew.day = v; renderCrew(); };
+
+// ============================================================
+//  DAILY TASK ASSIGNMENTS
+// ============================================================
+function parseTasks_(rows){
+  var h = -1; rows.forEach(function(r, i){ if (h < 0 && /^date$/i.test(txt_(r[0])) && /^job/i.test(txt_(r[1]))) h = i; });
+  if (h < 0) throw new Error('the Daily Task Assignments tab is missing its heading row');
+  return { upd: shUpd_(rows), list: rows.slice(h + 1).map(function(r, i){ var c = r.map(txt_); return { row: h + i + 2, date: shDate_(c[0]), raw: c[0] || '', job: c[1] || '', num: (/\d+/.exec(c[2] || '') || [''])[0], task: c[3] || '', who: (c[4] || '').split(/\s*,\s*/).filter(Boolean), start: c[5] || '', st: c[6] || '', note: c[7] || '' }; }).filter(function(x){ return x.task; }) };
+}
+function bare_(n){ return n.replace(/\s*\(.*\)\s*$/, ''); }
+var TASK_SK = '<div class="ph" data-b="head"></div><div data-b="note"></div><div class="kpis" data-b="kpi"></div><div data-b="list"></div>';
+function renderTasks(){
+  var s = SRC.tasks, t = todayISO(), T = S.task, all = s.data ? s.data.list : [], names = [];
+  all.forEach(function(x){ x.who.forEach(function(n){ n = bare_(n); if (names.indexOf(n) < 0) names.push(n); }); }); names.sort(); if (T.who && names.indexOf(T.who) < 0) T.who = '';
+  var head = '<div><h1>Daily task assignments</h1><p>' + fxDay_(t) + (T.who ? '<span class="sep">/</span>' + esc(T.who) : '') + '</p></div>' + (s.data ? '<label><span class="sr">Person</span><select class="fld" data-ch="task-who">' + opts_([['', 'Everyone']].concat(names.map(function(n){ return [n, n]; })), T.who) + '</select></label>' + seg_('task-view', [['next', 'Upcoming'], ['all', 'All']], T.view, 'Days') : '') + '<a class="btn hide-m" target="_blank" rel="noopener" href="' + esc(tabLink_(CONFIG.tasksGid)) + '">' + fxI('sheet') + 'Edit in the sheet</a>';
+  if (!s.data) return blocks_('panel-tasks', '<div class="ph" data-b="head"></div><div data-b="note"></div>', { head: head, note: srcEmpty_('tasks') });
+  function done(x){ return /^done/i.test(x.st); } function need(x){ return !done(x) && (/needs a name/i.test(x.st)); }
+  var mine = all.filter(function(x){ return !T.who || x.who.some(function(n){ return bare_(n) === T.who; }); }), open = mine.filter(function(x){ return !done(x); }), w1 = addDays_(t, 1);
+  var late = open.filter(function(x){ return x.date && x.date < t; }), und = mine.filter(function(x){ return !x.date && (T.view === 'all' || !done(x)); }), by = {};
+  mine.forEach(function(x){ if (x.date && (x.date >= t || (T.view === 'all' && done(x)))) (by[x.date] = by[x.date] || []).push(x); });
+  function cnt(d){ return open.filter(function(x){ return x.date === d; }).length; } var nn = open.filter(need).length, wt = open.filter(function(x){ return !x.date; }).length;
+  var kpis = kpi_('Today', cnt(t), 'Open tasks', cnt(t) ? 't-up' : '') + kpi_('Tomorrow', cnt(w1), 'Open tasks', cnt(w1) ? 't-blue' : '') + kpi_('Needs a name', nn, nn ? 'Nobody assigned yet' : 'All covered', nn ? 't-dn' : '') + kpi_('No date yet', wt, 'Waiting to be scheduled', wt ? 't-warn' : '');
+  function chip(x){ return '<span class="chip ' + (done(x) ? 'up' : need(x) ? 'dn' : /^wait/i.test(x.st) ? 'warn' : '') + '">' + esc(x.st || 'Assigned') + '</span>'; }
+  function badge(x){ var f = x.num && fleet_(x.num); return x.num ? (f ? '<a class="bdg" href="#fleet-' + esc(x.num) + '" aria-label="Open fleet ' + esc(x.num) + '">' + esc(x.num) + '</a>' : '<span class="bdg">' + esc(x.num) + '</span>') : '<span class="bdg">' + fxI('crew') + '</span>'; }
+  function row(x){ return '<tr' + (done(x) ? ' class="done"' : '') + '><td class="full"><div class="jb">' + badge(x) + '<div><b>' + esc(x.task) + '</b><small>' + esc([x.job, x.note].filter(Boolean).join(' · ')) + (x.raw && !x.date ? ' <span class="t-warn">Date in the sheet reads “' + esc(x.raw) + '”</span>' : '') + '</small></div></div></td><td class="full" data-l="Assigned to">' + (x.who.length ? '<b>' + x.who.map(esc).join('<br>') + '</b>' : (need(x) ? '<span class="ned">Nobody yet</span>' : '<span class="mut">Not assigned</span>')) + '</td><td data-l="Start"' + (x.start ? '' : ' class="none"') + '>' + esc(x.start || '') + '</td><td data-l="Status">' + chip(x) + '</td></tr>'; }
+  function card(title, sub, list, cls){ return '<section class="card tday ' + (cls || '') + '"><div class="ch"><h2>' + title + '</h2><p>' + sub + '</p></div><div class="tw"><table class="tb tsk cards"><thead><tr><th>Task</th><th>Assigned to</th><th>Start</th><th>Status</th></tr></thead><tbody>' + list.sort(function(a, b){ return mins_(a.start) - mins_(b.start) || a.row - b.row; }).map(row).join('') + '</tbody></table></div></section>'; }
+  function nt(l){ return plural_(l.length, 'task'); }
+  var ds = Object.keys(by).sort(), out = (late.length ? card('Past due', nt(late) + ' not marked done', late, 'late') : '') + ds.map(function(d){ var r = diffDays(d); return card(r === 0 ? 'Today' : r === 1 ? 'Tomorrow' : fxDay_(d), (r === 0 || r === 1 ? fxDay_(d) + '<span class="sep">·</span>' : '') + nt(by[d]), by[d]); }).join('') + (und.length ? card('No date yet', nt(und), und) : '');
+  blocks_('panel-tasks', TASK_SK, { head: head, note: srcNote_('tasks'), kpi: kpis, list: (out || '<div class="card empty"><b>No tasks' + (T.who ? ' for ' + esc(T.who) : '') + '</b>Rows added to the sheet show here.</div>') + (s.data.upd ? '<p class="foot" style="padding-left:4px">Sheet updated ' + esc(s.data.upd) + '</p>' : '') });
+}
+ACT['task-who'] = function(v){ S.task.who = v; renderTasks(); };
+ACT['task-view'] = function(v){ S.task.view = v; renderTasks(); };
+
+// ============================================================
 //  SHELL: header, tabs, routing, theme, print, refresh
 // ============================================================
-var TABS = { summary: 'Weekly summary', calendar: 'Calendar', pending: 'Pending invoices', consumables: 'Consumables inventory', iron: 'Iron inventory' };
-var SRC_OF = { pending: 'billing', consumables: 'consumables', iron: 'iron' };
+var TABS = { summary: 'Weekly summary', calendar: 'Calendar', crew: 'Crew schedule', tasks: 'Daily task assignments', pending: 'Pending invoices', consumables: 'Consumables inventory', iron: 'Iron inventory' };
+var SRC_OF = { crew: 'crew', tasks: 'tasks', pending: 'billing', consumables: 'consumables', iron: 'iron' };
 function title_(id){ return /^fleet-/.test(id) ? 'Fleet #' + id.slice(6) + (fleet_(id.slice(6)) ? ' · ' + who_(fleet_(id.slice(6))) : '') : TABS[id] || ''; }
 function renderHead_(){
   var s = SRC.fleet, el = document.getElementById('synced'); if (!el) return; el.className = 'synced' + (!s.data ? ' off' : s.saved ? ' stale' : '');
@@ -1456,10 +1543,10 @@ function renderHead_(){
   var dl = document.getElementById('srcList'); if (dl) dl.innerHTML = Object.keys(SRC).map(function(k){ return '<div><dt>' + cap_(SRC[k].name) + '</dt><dd>' + (SRC[k].at ? stamp_(SRC[k].at) : 'Not loaded') + (SRC[k].err ? ' (saved)' : '') + '</dd></div>'; }).join('');
 }
 function renderPanel_(id){
-  if (id === 'summary') renderSummary(); else if (id === 'calendar') renderCalendar(); else if (id === 'pending') renderPending(); else if (id === 'consumables') renderConsumables(); else if (id === 'iron') renderIron(); else if (/^fleet-/.test(id)) renderFleet_(id.slice(6));
+  if (id === 'summary') renderSummary(); else if (id === 'calendar') renderCalendar(); else if (id === 'crew') renderCrew(); else if (id === 'tasks') renderTasks(); else if (id === 'pending') renderPending(); else if (id === 'consumables') renderConsumables(); else if (id === 'iron') renderIron(); else if (/^fleet-/.test(id)) renderFleet_(id.slice(6));
 }
 // Only the tab on screen is drawn. Others draw from the same data when opened.
-function render_(k){ renderHead_(); var on = SRC_OF[S.panel] || 'fleet'; if (S.panel && (on === k || ((k === 'iron' || k === 'fleet' || k === 'reserve') && (S.panel === 'summary' || S.panel === 'iron' || on === 'fleet')))) renderPanel_(S.panel); }
+function render_(k){ renderHead_(); var on = SRC_OF[S.panel] || 'fleet'; if (S.panel && (on === k || (k === 'fleet' && S.panel === 'tasks') || ((k === 'iron' || k === 'fleet' || k === 'reserve') && (S.panel === 'summary' || S.panel === 'iron' || on === 'fleet')))) renderPanel_(S.panel); }
 function renderAll_(){ renderHead_(); renderPanel_(S.panel); }
 
 var _go = false, _scroll = {};
@@ -1479,7 +1566,7 @@ function panelFromHash(){ var h = (location.hash || '').replace(/^#/, '').trim()
 window.addEventListener('hashchange', function(){ var p = panelFromHash(); if (p) showPanel(p); });
 document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && !a.hasAttribute('data-act') && a.getAttribute('href') !== '#main') { _go = true; if (location.hash === a.getAttribute('href')) { e.preventDefault(); showPanel(a.getAttribute('href').slice(1)); } } });
 
-function refreshData(){ LOAD.fleet(); LOAD.billing(); LOAD.consumables(); LOAD.iron(); LOAD.reserve(); }
+function refreshData(){ LOAD.fleet(); LOAD.billing(); LOAD.consumables(); LOAD.iron(); LOAD.reserve(); LOAD.crew(); LOAD.tasks(); }
 ACT.refresh = function(){ menu_(false); refreshData(); };
 var _skipped = false, _day = '';
 setInterval(function(){ if (document.hidden) { _skipped = true; return; } refreshData(); }, CONFIG.refreshMs);
@@ -1498,6 +1585,8 @@ function filters_(){
   var C = S.cal, I = S.inv, N = S.con, R = S.iron, id = S.panel, out = [];
   if (id === 'summary') out.push(S.sum.view === 'past' ? 'History' : 'Next event');
   if (id === 'calendar') out.push(C.view === 'agenda' ? 'Agenda' : 'Month', MONTH_NAMES[C.m] + ' ' + C.y, C.fleet ? 'Fleet #' + C.fleet : 'All fleets', 'Selected: ' + day_(C.sel));
+  if (id === 'crew') out.push('Two weeks from ' + day_(todayISO()));
+  if (id === 'tasks') out.push(S.task.view === 'all' ? 'All days' : 'Upcoming', S.task.who || 'Everyone');
   if (id === 'pending') out.push(I.year || 'All years', { old: 'Oldest first', 'new': 'Newest first', big: 'Largest first', small: 'Smallest first', num: 'By number' }[I.sort], I.q ? 'Search: ' + I.q : '');
   if (id === 'consumables') out.push({ all: 'All rows', reorder: 'Reorder', order: 'On order' }[N.seg], N.q ? 'Search: ' + N.q : '');
   if (id === 'iron') { out.push(IR_NAMES[R.sub]); if (R.sub === 'deployed') out.push(R.cat || 'All categories', R.use ? 'In use only' : 'All rows', R.q ? 'Search: ' + R.q : ''); if (R.sub === 'processing') out.push(R.stage ? STAGES.filter(function(s){ return s[0] === R.stage; })[0][1] : 'All shop stages', R.fam || 'All equipment'); if (R.sub === 'reserved') out.push(R.rv === 'list' ? 'Request list' : 'By pad', R.rv === 'list' ? (R.rq === 'all' ? 'All needed' : 'To request') : ''); if (R.sub === 'available') out.push(R.avcat || 'All categories', R.stock ? 'In stock' : 'All rows', R.avq ? 'Search: ' + R.avq : ''); }
